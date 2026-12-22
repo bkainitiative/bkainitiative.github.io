@@ -247,6 +247,13 @@ html{scroll-behavior:smooth}</style>
 <div><div style="font-size: 13px; font-weight: 600; color: #C8124E; text-transform: uppercase; letter-spacing: 0.1em">Date</div><div class="head" style="font-size: 26px; color: #111111">Wednesday, 30 December 2026</div></div>
 <div><div style="font-size: 13px; font-weight: 600; color: #C8124E; text-transform: uppercase; letter-spacing: 0.1em">Time</div><div class="head" style="font-size: 26px; color: #111111">10:00 AM</div></div>
 <div><div style="font-size: 13px; font-weight: 600; color: #C8124E; text-transform: uppercase; letter-spacing: 0.1em">Venue</div><div class="head" style="font-size: 26px; color: #111111">PBC Park, New Edubiase</div><div style="font-size: 15px; color: #2E6F8E">Near the District Assembly</div></div>
+<div id="countdown" role="timer" aria-label="Time until the launch">
+<div style="font-size: 13px; font-weight: 600; color: #C8124E; text-transform: uppercase; letter-spacing: 0.1em">Launch begins in</div>
+<div id="cd-boxes" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
+<div style="background: #FDE3EC; border-radius: 10px; padding: 10px 4px; text-align: center"><div class="head" style="font-size: 30px; line-height: 1; color: #C8124E"><span id="cd-d">0</span></div><div style="margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #9E0E3E">DAYS</div></div><div style="background: #FDE3EC; border-radius: 10px; padding: 10px 4px; text-align: center"><div class="head" style="font-size: 30px; line-height: 1; color: #C8124E"><span id="cd-h">00</span></div><div style="margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #9E0E3E">HRS</div></div><div style="background: #FDE3EC; border-radius: 10px; padding: 10px 4px; text-align: center"><div class="head" style="font-size: 30px; line-height: 1; color: #C8124E"><span id="cd-m">00</span></div><div style="margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #9E0E3E">MIN</div></div><div style="background: #FDE3EC; border-radius: 10px; padding: 10px 4px; text-align: center"><div class="head" style="font-size: 30px; line-height: 1; color: #C8124E"><span id="cd-s">00</span></div><div style="margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #9E0E3E">SEC</div></div>
+</div>
+<div id="cd-done" hidden style="margin-top: 8px; font-weight: 600; color: #C8124E">The launch has taken place. Thank you for being part of it!</div>
+</div>
 <a href="tel:0542934784" style="margin-top: 6px; background: #C8124E; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 999px; font-weight: 600; text-align: center">More info: 054 293 4784</a>
 </div>
 </div>
@@ -292,5 +299,22 @@ html{scroll-behavior:smooth}</style>
 </footer>
 
 </div>
+<script>
+(function(){
+  var target=Date.UTC(2026,11,30,10,0,0); /* 30 Dec 2026, 10:00 AM Ghana time (GMT) */
+  var el=function(id){return document.getElementById(id);};
+  function pad(n){return n<10?'0'+n:''+n;}
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){el('cd-boxes').hidden=true;el('cd-done').hidden=false;el('countdown').firstElementChild.textContent='Launch day';clearInterval(t);return;}
+    var s=Math.floor(diff/1000);
+    el('cd-d').textContent=Math.floor(s/86400);
+    el('cd-h').textContent=pad(Math.floor(s%86400/3600));
+    el('cd-m').textContent=pad(Math.floor(s%3600/60));
+    el('cd-s').textContent=pad(s%60);
+  }
+  var t=setInterval(tick,1000); tick();
+})();
+</script>
 </body>
 </html>
